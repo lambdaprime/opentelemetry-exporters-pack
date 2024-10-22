@@ -74,7 +74,8 @@ task updateVersion() {
   new id.xfunction.text.Substitutor()
     .withRegexpSupport()
     .substitute(java.nio.file.Paths.get("${project.rootDir}/README.md"), Map.of(
-      "io.github.lambdaprime:id.opentelemetry-exporters-pack:[0-9.]+", "io.github.lambdaprime:id.opentelemetry-exporters-pack:" + version
+      "io.github.lambdaprime:id.opentelemetry-exporters-pack:[0-9.]+", "io.github.lambdaprime:id.opentelemetry-exporters-pack:" + version,
+      "io.github.lambdaprime:id.opentelemetry-exporters-pack-junit:[0-9.]+", "io.github.lambdaprime:id.opentelemetry-exporters-pack-junit:" + version
     ));
 }
 createRelease.dependsOn updateVersion
